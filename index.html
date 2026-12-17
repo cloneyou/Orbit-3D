@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Orbital Earth Visualization — Bilingual World Map Edition</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <aside id="hud-panel" class="hud-panel" aria-label="Orbital Simulation Controls">
+    <div class="hud-header">
+      <div class="hud-title-group">
+        <span class="hud-indicator"></span>
+        <h1>ORBITAL TELEMETRY</h1>
+      </div>
+      <button
+        id="hud-toggle"
+        class="hud-toggle-btn"
+        type="button"
+        aria-expanded="true"
+        aria-controls="hud-body"
+        title="Collapse / Expand Controls"
+      >
+        <span class="toggle-icon">−</span>
+      </button>
+    </div>
+
+    <div id="hud-body" class="hud-body">
+      <div class="telemetry-grid">
+        <div class="telemetry-cell">
+          <span class="telemetry-label">CAM ALTITUDE</span>
+          <span id="telemetry-alt" class="telemetry-val">14,650 km</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">SOLAR LON</span>
+          <span id="telemetry-solar" class="telemetry-val">45.0° E</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input
+          id="country-search"
+          type="text"
+          list="country-datalist"
+          placeholder="Locate country (e.g. Palestine, فلسطين)…"
+          autocomplete="off"
+        />
+        <datalist id="country-datalist"></datalist>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label-row">
+          <label for="sun-angle">Sun Angle / Solar Time</label>
+          <span id="sun-angle-value" class="control-value">45° · 15:00 UTC</span>
+        </div>
+        <input
+          id="sun-angle"
+          type="range"
+          min="0"
+          max="360"
+          step="0.5"
+          value="45"
+        />
+      </div>
+
+      <div class="control-group">
+        <div class="control-label-row">
+          <label for="earth-speed">Earth Rotation Speed</label>
+          <span id="earth-speed-value" class="control-value">1.0×</span>
+        </div>
+        <input
+          id="earth-speed"
+          type="range"
+          min="0"
+          max="5"
+          step="0.1"
+          value="1.0"
+        />
+      </div>
+
+      <div class="control-group">
+        <div class="control-label-row">
+          <label for="sat-speed">Satellite Velocity</label>
+          <span id="sat-speed-value" class="control-value">1.0×</span>
+        </div>
+        <input
+          id="sat-speed"
+          type="range"
+          min="0"
+          max="5"
+          step="0.1"
+          value="1.0"
+        />
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="toggle-list">
+        <label class="toggle-row" for="toggle-labels">
+          <span>Country Names (EN / Native)</span>
+          <input id="toggle-labels" type="checkbox" checked />
+          <span class="switch"></span>
+        </label>
+
+        <label class="toggle-row" for="toggle-political">
+          <span>Political World Map</span>
+          <input id="toggle-political" type="checkbox" checked />
+          <span class="switch"></span>
+        </label>
+
+        <label class="toggle-row" for="toggle-borders">
+          <span>Country Borders</span>
+          <input id="toggle-borders" type="checkbox" checked />
+          <span class="switch"></span>
+        </label>
+
+        <label class="toggle-row" for="toggle-clouds">
+          <span>Cloud Layer &amp; Shadows</span>
+          <input id="toggle-clouds" type="checkbox" checked />
+          <span class="switch"></span>
+        </label>
+
+        <label class="toggle-row" for="toggle-paths">
+          <span>Satellite Paths</span>
+          <input id="toggle-paths" type="checkbox" checked />
+          <span class="switch"></span>
+        </label>
+
+        <label class="toggle-row" for="toggle-milkyway">
+          <span>Milky Way &amp; Deep Sky</span>
+          <input id="toggle-milkyway" type="checkbox" checked />
+          <span class="switch"></span>
+        </label>
+      </div>
+
+      <div id="status-bar" class="status-bar">Initializing world map &amp; bilingual labels…</div>
+    </div>
+  </aside>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
